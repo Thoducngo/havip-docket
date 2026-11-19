@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Havip-Docketing System</title>
+  <link rel="stylesheet" href="/docket.css">
+  <script defer src="/docket.js"></script>
+</head>
+<body class="docket-entry activation-page">
+  <main class="activation-card" aria-labelledby="activation-title">
+    <div class="activation-mark" aria-hidden="true">H</div>
+    <h1 id="activation-title">Havip-Docketing System</h1>
+    <p id="activation-intro" class="activation-intro">Nhập key kích hoạt được cung cấp. Chỉ cần nhập một lần trên trình duyệt này, các lần mở sau vào thẳng màn hình chọn docket.</p>
+    <form id="activate" method="post" action="/activation">
+      <label for="key">Key kích hoạt</label>
+      <input id="key" type="password" placeholder="XXXX-XXXX-XXXX" aria-describedby="activation-intro" autocomplete="off" maxlength="512" required>
+      <button type="submit">Kích hoạt</button>
+      <p id="activation-error" role="alert" hidden></p>
+    </form>
+    <footer class="activation-footer">
+      <p>Key kích hoạt do đơn vị quản lý cung cấp.</p>
+      <p class="design-credit">Design by Thod.ngo</p>
+    </footer>
+  </main>
+</body>
+</html>

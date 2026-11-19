@@ -1,0 +1,28 @@
+services:
+  docket:
+    image: havipdocket-docket:nas-retention-20261117-r2
+    network_mode: host
+    restart: always
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 45s
+    environment:
+      DOCKET_RUNTIME: /runtime
+      DOCKET_BACKUP_ARCHIVE: /backup-archive
+      DOCKET_HOST: 192.168.1.190
+      DOCKET_SUBNET: 192.168.1.0/24
+      DOCKET_PORT: "19001"
+      DOCKET_DISABLE_ORIGINAL_EXCEL: "true"
+      LICENSE_ENABLED: "true"
+    volumes:
+      - /volume1/SangChe/Data/HavipDocket/runtime:/runtime
+      - /volume1/SangChe/Data/HavipDocket-LuuTru/2026-11-17/backups-thua-2026-11-17:/backup-archive
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:19001/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s

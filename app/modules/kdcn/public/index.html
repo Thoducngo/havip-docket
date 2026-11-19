@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Havip-Docketing System</title><link rel="stylesheet" href="/kdcn/style.css"><link rel="stylesheet" href="/docket.css"><script defer src="/docket.js"></script><script defer src="/kdcn/app.js"></script></head>
+<body data-dialog-design="2" data-excel-module="kdcn">
+<div class="docket-workbar overview-header"><a href="/">← Back</a><h1>Docket Kiểu dáng công nghiệp</h1><div id="cards"></div></div>
+
+<main><div class="toolbar">
+<button class="viewbtn on" data-view="all">Tất cả hồ sơ</button><button class="viewbtn" data-view="due">Hạn trong 180 ngày</button><button class="viewbtn" data-view="overdue">Quá hạn</button><button class="viewbtn" data-view="review">Cần xác nhận hạn</button><button class="viewbtn" data-view="renewal">Cần gia hạn</button><button class="viewbtn" data-view="granted">Có dữ liệu số bằng</button>
+<div class="tw-search"><span class="tw-search-icon" aria-hidden="true">⌕</span><input aria-keyshortcuts="Control+K Meta+K" id="search" type="search" aria-label="Tìm hồ sơ, cách điều kiện bằng dấu chấm phẩy" placeholder="Tìm theo số đơn, tên, người nộp đơn" title="Cách mỗi điều kiện bằng dấu chấm phẩy (;). Hồ sơ cần khớp tất cả điều kiện." autocomplete="off"><kbd aria-hidden="true">Ctrl K</kbd></div>
+<select id="fNuoc" aria-label="Lọc theo quốc gia"><option value="">Tất cả quốc gia</option><option value="__empty">Chưa xác định quốc gia</option></select><select id="fTT" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option></select><div class="spacer"></div>
+<button class="btn" id="btnRefresh">Làm mới</button><button class="btn" id="btnCsv">Xuất CSV</button><button class="btn" id="btnExport" type="button" disabled>Xuất Excel</button><button class="btn" id="source">Đối chiếu Excel</button><button class="btn primary" id="btnAdd">+ Thêm hồ sơ</button></div>
+<div id="rcount" role="status" aria-live="polite">Đang tải hồ sơ...</div><p id="notice" class="kdcn-note"></p><div id="loadError" role="alert" hidden></div>
+<div class="wrap" id="gridWrap"><table id="grid"><colgroup></colgroup><thead><tr></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden>Không có hồ sơ nào khớp bộ lọc.</div></div>
+<div class="data-tools"><button class="btn" id="reset">Xóa bộ lọc</button><button class="btn" data-view="archived">Hồ sơ đã lưu trữ</button><div class="spacer"></div><button class="btn" id="backup">Sao lưu</button><button class="btn" id="restoreButton">Phục hồi</button><input type="file" id="restore" accept=".json" hidden><span id="version" class="muted"></span></div></main>
+<dialog id="panel" aria-labelledby="panelTitle"><button id="btnClose" class="btn" type="button" title="Đóng" aria-label="Đóng chi tiết">✕</button><div id="panelBody"><div class="case-heading">
+<div class="case-quick-actions">
+<h2 id="panelTitle">Chi tiết kiểu dáng</h2>
+<fieldset id="caseMarks" aria-labelledby="markLabel" aria-describedby="markHint">
+<div class="markrow"><span id="markLabel">Đánh dấu màu</span><button type="button" class="markopt" data-mark="mau_nen" aria-pressed="false">Bôi nền vàng</button><button type="button" class="markopt" data-mark="chu_do" aria-pressed="false">Chữ đỏ</button><button type="button" class="markopt" data-mark="clear">Bỏ hết đánh dấu</button></div>
+</fieldset>
+<button type="button" class="btn" id="btnAttach" title="Chọn hoặc kéo thả PDF, DOCX, JPG, PNG. Tối đa 25 MB mỗi tệp.">+ Đính kèm tài liệu</button>
+</div>
+<p id="dirtyNote" class="panel-note"></p>
+<p id="markHint" class="hintline" role="status"></p>
+</div>
+<form id="caseForm" class="pform" novalidate><div id="formError" role="alert" hidden></div>
+<section class="section" id="caseDocuments" aria-label="Tệp đính kèm">
+<input id="docFiles" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" multiple hidden>
+<ul id="docList" class="doc-list"></ul><div id="docStatus" class="hintline" role="status"></div>
+<div id="docReview" class="doc-review"></div>
+</section>
+<div id="fields" class="case-sections"></div>
+<details class="section" id="taskSection"><summary>Công việc và hạn nguồn</summary><p class="hintline">Kiểm tra ngày, căn cứ và tình trạng xử lý trước khi chọn Theo dõi. Hạn gia hạn VN trong phần này giữ để đối chiếu; nhắc gia hạn dùng tình trạng từng lần ở trên.</p><div id="deadlinesRows"><div id="tasks"></div></div><p id="noTasks" class="muted">Chưa có công việc. Thêm công việc để theo dõi hạn.</p><button class="btn" id="addTask" type="button">+ Thêm công việc</button></details>
+<details class="section" id="historySection"><summary>Lịch sử hồ sơ</summary><div id="history"></div></details><details class="section" id="originSection"><summary>Dữ liệu Excel nguồn</summary><div id="originInfo"></div><div id="originCells"></div></details><div class="actions"><span id="saveHint" class="hintline">Bấm Lưu để ghi nội dung hồ sơ.</span><div class="spacer"></div><button id="cancel" class="btn" type="button">Đóng</button><button id="save" class="btn primary" type="submit">Lưu</button></div></form></div><button type="button" id="panelResize" aria-label="Đổi kích thước cửa sổ" title="Kéo góc này để đổi kích thước cửa sổ; có thể dùng phím mũi tên."></button></dialog>
+<div id="fdrop" role="dialog" aria-label="Bộ lọc cột" hidden></div>
+<dialog id="sourceDialog" class="source-dialog" aria-labelledby="sourceTitle"><div class="source-head"><h2 id="sourceTitle">Đối chiếu dữ liệu Excel nguồn</h2><button id="closeSource" class="btn">Đóng</button></div><div class="source-toolbar"><select id="sourceSheet" aria-label="Sheet nguồn"></select><input id="sourceSearch" type="search" aria-label="Tìm trong sheet nguồn" placeholder="Tìm trong sheet..."><span id="sourceCount"></span></div><div id="sourceContent"></div></dialog><div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/table-xlsx.js" defer></script>
+</body></html>

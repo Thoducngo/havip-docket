@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Havip-Docketing System</title>
+  <link rel="stylesheet" href="/docket.css">
+  <script defer src="/docket.js"></script>
+</head>
+<body class="docket-entry">
+  <main class="docket-chooser" aria-labelledby="chooser-title">
+  <h1 id="chooser-title">Chọn docket để làm việc</h1>
+  <p id="docket-data-mode" class="docket-data-mode"></p>
+  <p class="chooser-help">Bấm vào một dòng, hoặc bấm phím <kbd>1</kbd> / <kbd>2</kbd>. Muốn đổi docket khi đang làm việc, bấm nút Back ở thanh trên cùng.</p>
+  <div class="docket-cards">
+    <a class="docket-card" id="sc" href="/sc/" aria-keyshortcuts="1">
+      <span class="docket-icon" aria-hidden="true">§</span>
+      <div class="docket-info">
+        <h2>Sáng chế / GPHI</h2>
+        <p>Sáng chế và giải pháp hữu ích — Việt Nam, Campuchia, Lào, Myanmar. Theo dõi TĐND và duy trì hằng năm.</p>
+        <p class="docket-near"></p>
+      </div>
+      <span class="docket-count"><strong class="docket-count-value"></strong> <small>hồ sơ</small></span>
+      <kbd class="docket-shortcut" aria-hidden="true">1</kbd>
+    </a>
+    <a class="docket-card" id="kdcn" href="/kdcn/" aria-keyshortcuts="2">
+      <span class="docket-icon" aria-hidden="true">◇</span>
+      <div class="docket-info">
+        <h2>Kiểu dáng công nghiệp</h2>
+        <p>Theo dõi hồ sơ kiểu dáng công nghiệp, hiệu lực văn bằng và các kỳ gia hạn L1 / L2.</p>
+        <p class="docket-near"></p>
+      </div>
+      <span class="docket-count"><strong class="docket-count-value"></strong> <small>hồ sơ</small></span>
+      <kbd class="docket-shortcut" aria-hidden="true">2</kbd>
+    </a>
+  </div>
+  <p id="docket-error" role="alert" hidden></p>
+  <footer class="docket-chooser-actions">
+    <span class="design-credit">Design by Thod.ngo</span><span class="action-divider" aria-hidden="true">·</span>
+    <button id="reset-activation" type="button" title="Quay về màn hình nhập key trên trình duyệt này">Đặt lại kích hoạt</button>
+    <p id="reset-activation-error" role="alert" hidden></p>
+  </footer>
+</main>
+</body>
+</html>

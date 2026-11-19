@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Havip-Docketing System</title>
+  <link rel="stylesheet" href="/docket.css">
+  <script defer src="/docket.js"></script>
+  <script defer src="/license-status.js"></script>
+</head>
+<body class="docket-entry activation-page" data-license-screen>
+  <main class="activation-card" aria-labelledby="activation-title">
+    <div class="activation-mark" aria-hidden="true">H</div>
+    <h1 id="activation-title">Havip-Docketing System</h1>
+    <p id="activation-intro" class="activation-intro">Giấy phép sử dụng đã hết hiệu lực, vui lòng liên hệ người cấp phép.</p>
+    <form id="activate" method="post" action="/activation">
+      <label for="key">Key giấy phép</label>
+      <input id="key" type="password" aria-describedby="activation-intro" autocomplete="off" maxlength="128" required>
+      <button type="submit">Kích hoạt</button>
+      <p id="activation-error" role="alert" hidden></p>
+    </form>
+    <footer class="activation-footer">
+      <p class="design-credit">Design by Thod.ngo</p>
+    </footer>
+  </main>
+</body>
+</html>
